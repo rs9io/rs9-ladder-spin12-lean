@@ -1,0 +1,10 @@
+name = "LadderSpin12"
+version = "0.1.0"
+defaultTargets = ["LadderSpin12"]
+
+[[require]]
+name = "HaldaneD6Transport"
+path = "vendor/HaldaneD6Transport"
+
+[[lean_lib]]
+name = "LadderSpin12"

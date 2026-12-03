@@ -1,0 +1,22 @@
+{
+  "total_raw_json_files": 752,
+  "sha256_verified_files": 752,
+  "schema_and_qbits_verified_files": 752,
+  "cpu_vs_gpu_bit_exact_Jp1_files_checked": 20,
+  "cpu_vs_gpu_bit_exact_diffs": 0,
+  "arb_native_ball_containments_passed": 128,
+  "arb_native_balls_checked": 256,
+  "arb_max_rad_Z": 4.170275791901858e-12,
+  "arb_max_rad_W": 1.668110316760743e-11,
+  "dense_bloch_n8_checks_passed": 40,
+  "dense_bloch_n8_max_Z_diff": 5.480060849549773e-13,
+  "dense_bloch_n8_max_W_diff": 1.6697754290362354e-12,
+  "production_chords_passed": 24,
+  "production_max_Z_radius": 2.4834359499403824e-09,
+  "production_max_W_radius": 2.4834359485526036e-08,
+  "isotropic_B2_8_L_min": 80,
+  "isotropic_B2_8_b_fin": 60,
+  "ray_max_L_min": 480,
+  "ray_max_b_fin": 336,
+  "elapsed_s": 284.84
+}

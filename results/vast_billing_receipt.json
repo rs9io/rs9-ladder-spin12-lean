@@ -1,0 +1,53 @@
+{
+  "task": "RS9-1487 2-Leg Spin-1/2 Ladder Sub-band B2 (Jp in [0.75, 1.00], n=4..10, 12 unique 2-temp jobs, 336 raw JSON enclosures)",
+  "utc_start": "2026-12-02T18:33:59.469133+00:00",
+  "utc_end": "2026-12-02T18:57:12.109791+00:00",
+  "wall_elapsed_s": 1392.64,
+  "offer_id": 43110975,
+  "host_id": 135676,
+  "geolocation": "Hong Kong, HK",
+  "instance_id": 63736294,
+  "gpu_name": "RTX 4090",
+  "num_gpus": 4,
+  "dph_total_usd": 1.66,
+  "hard_spend_stop_usd": 5.0,
+  "authorized_cap_usd": 15.0,
+  "estimated_our_instance_cost_usd": 0.6422,
+  "prior_failed_boot_cost_usd": 0.0541,
+  "cumulative_our_spend_usd": 0.6963,
+  "account_credit_before_usd": 99.9695,
+  "account_credit_after_usd": 96.3913,
+  "account_credit_delta_usd": 3.5782,
+  "note_credit_delta": "Account credit delta includes any concurrent pre-existing instances owned by other workers; estimated_our_instance_cost_usd reflects our isolated instance runtime.",
+  "pre_existing_protected_ids": [
+    61387079,
+    62468036,
+    63696149,
+    63717354,
+    63720911
+  ],
+  "remaining_instance_ids_after_destroy": [
+    61387079,
+    62468036,
+    63696149,
+    63717354,
+    63720911
+  ],
+  "our_instance_destroyed_verified": true,
+  "parity_gate_4of4_gpus_passed": true,
+  "jobs_completed_indices": [
+    11,
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+  ],
+  "local_raw_json_count": 336
+}
