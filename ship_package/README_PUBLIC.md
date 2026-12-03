@@ -1,10 +1,10 @@
-# Lean 4 Certification of Uniform Finite-Volume Spectral Gaps for the Periodic 2-Leg Spin-1/2 Heisenberg Ladder
+# Conditional Lean 4 Certification of Uniform Finite-Volume Spectral Gaps for the Periodic 2-Leg Spin-1/2 Heisenberg Ladder
 
 - **Author:** Dale Richards-Smith, RS9 Systems ([rs9.com.au](https://rs9.com.au))
 - **Contact:** `lab@rs9.com.au`
 - **Target arXiv Categories:** `math-ph` (primary), `cond-mat.str-el` (cross-list)
-- **Date:** December 3, 2026
-- **Archival DOI:** `10.5281/zenodo.24784706`
+- **Date:** December 4, 2026
+- **Archival DOI:** `10.5281/zenodo.24793437` (Concept DOI: `10.5281/zenodo.24784705`, release `v1.1.0`)
 
 ## Overview
 
@@ -39,6 +39,11 @@ bash verify_all.sh
 # Standalone read-only literal-Pauli (S = sigma/2) thermal trace bridge check at n = 4, 5, 6
 # (108/108 positive + 12/12 odd-n negative controls; writes nothing unless passed --write-json)
 python3 -B packaging/verify_pauli_trace_bridge.py
+
+# Standalone read-only receipt check for high-n (n = 9, 10) bit-exact CPU=GPU parity (13/13 cases, 52/52 256-bit
+# accumulators, 0 diffs) & literal-Pauli FP64 Lanczos spot checks (4/4 runs, 8/8 observables inside archived 10^-9-grid boxes;
+# pass --run-parity / --run-lanczos to re-execute the local CPU computations; Sub-band B2 GPU runs used 4x RTX 4090 hardware)
+python3 -B packaging/verify_high_n_cpu_gpu_parity.py --check
 
 # Rebuild manuscript, deterministic arXiv tarball, hygiene scan, and SHA-256 manifest
 # (uses exclusive canonical writer lock, staging directory, and rollback-protected promotion)

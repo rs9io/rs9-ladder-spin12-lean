@@ -1,7 +1,7 @@
 \documentclass[11pt,a4paper]{article}
 
 \usepackage[margin=0.82in]{geometry}
-\usepackage{amsmath,amssymb,amsthm}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
 \usepackage{booktabs}
 \usepackage{array}
 \usepackage{graphicx}
@@ -18,7 +18,7 @@
   linkcolor=blue!55!black,
   citecolor=blue!55!black,
   urlcolor=blue!55!black,
-  pdftitle={Lean 4 Certification of Uniform Finite-Volume Spectral Gaps for the Periodic 2-Leg Spin-1/2 Heisenberg Ladder},
+  pdftitle={Conditional Lean 4 Certification of Uniform Finite-Volume Spectral Gaps for the Periodic 2-Leg Spin-1/2 Heisenberg Ladder},
   pdfauthor={Dale Richards-Smith}
 }
 
@@ -34,17 +34,17 @@
 \newcommand{\N}{\mathbb{N}}
 \newcommand{\id}[1]{{\small\texttt{#1}}}
 
-\title{\textbf{Lean~4 Certification of Uniform Finite-Volume Spectral Gaps for the Periodic 2-Leg Spin-1/2 Heisenberg Ladder}}
+\title{\textbf{Conditional Lean~4 Certification of Uniform Finite-Volume Spectral Gaps for the Periodic 2-Leg Spin-1/2 Heisenberg Ladder}}
 \author{Dale Richards-Smith\\
 RS9 Systems (\href{https://rs9.com.au}{rs9.com.au})\\
 \texttt{lab@rs9.com.au}}
-\date{December 3, 2026}
+\date{December 4, 2026}
 
 \begin{document}
 \maketitle
 
 \begin{abstract}
-We present a two-layer computer-assisted proof in Lean~4.36.0 (\texttt{LadderSpin12}, 56 files, 23,349 lines, zero \texttt{sorry}/\texttt{native\_decide}, 14/14 audited declarations on standard axioms, checked by \texttt{leanchecker --fresh}) certifying uniform finite-volume spectral gaps for the periodic $2^{2L}\times 2^{2L}$ 2-leg spin-1/2 Heisenberg ladder $H_L(J_{\perp},J_{\parallel})=J_{\parallel}\sum_{j=0}^{L-1}(\mathbf{S}_{j,1}\cdot\mathbf{S}_{j+1,1}+\mathbf{S}_{j,2}\cdot\mathbf{S}_{j+1,2})+J_{\perp}\sum_{j=0}^{L-1}\mathbf{S}_{j,1}\cdot\mathbf{S}_{j,2}$ on the unbroken ray $J_{\perp}/J_{\parallel}\in[3/4,+\infty)$. Finite-size thermal trace enclosures ($n\le 10$, dim up to $4^{10}=1{,}048{,}576$, where kernel matrix exponentiation is infeasible, matching prior purity-bootstrap proofs) are isolated as 94 typed positive-coupling hypotheses (\texttt{LadderRayEnclosures}, zero custom axioms) computed by 752 exact 128-bit C++/CUDA runs and cross-checked via 60-digit Arb (256/256 balls), $n=8$ dense Bloch (40/40), literal-Pauli $n=4,5,6$ traces (108/108 plus 12/12 odd-$n$ negative controls), and CPU/GPU parity (20/20, 0~ULP). Every infinite-family, continuous-parameter, unitary-gauge, octahedral $(1,4,5,3)$ transfer, 768-ray polynomial-filter, downward reflection-positivity ($Z(2kn)\le Z(2n)^k$), and 24-chord PSD 2-site RP MPS variational step runs strictly inside Lean~4's kernel with zero external variational oracle. Conditional on \texttt{LadderRayEnclosures}, we prove a unique ground state and uniform gap $\Delta_L>(\log 20/336)J_{\parallel}>0.00891 J_{\parallel}$ for all even $L\ge 480$ ($J_{\parallel}>0, J_{\perp}\ge\tfrac{3}{4}J_{\parallel}$), and $\Delta_L>\log 20/60>0.04992$ for all even $L\ge 80$ at the isotropic point $J_{\perp}=J_{\parallel}=1$.
+Conditional on the typed hypothesis \texttt{LadderRayEnclosures} (94 positive-coupling finite-size thermal trace enclosures), we present a machine-checked Lean~4.36.0 proof (\texttt{LadderSpin12}, 56 files, 23,349 lines, standard axioms only, checked by \texttt{leanchecker {-}{-}fresh}) establishing unique ground states and uniform finite-volume spectral gaps for the periodic $2^{2L}\times 2^{2L}$ 2-leg spin-1/2 Heisenberg ladder $H_L(J_{\perp},J_{\parallel}) = J_{\parallel}\sum_{j=0}^{L-1}(\mathbf{S}_{j,1}\cdot\mathbf{S}_{j+1,1} + \mathbf{S}_{j,2}\cdot\mathbf{S}_{j+1,2}) + J_{\perp}\sum_{j=0}^{L-1}\mathbf{S}_{j,1}\cdot\mathbf{S}_{j,2}$ across the continuous ray $J_{\perp}/J_{\parallel}\in[3/4,+\infty)$. Specifically, for all $J_{\parallel}>0$ and $J_{\perp}\ge\tfrac{3}{4}J_{\parallel}$, we prove $\Delta_L>(\log 20/336)J_{\parallel}>0.00891 J_{\parallel}$ for every even $L\ge 480$, and $\Delta_L>\log 20/60>0.04992$ for every even $L\ge 80$ at $J_{\perp}=J_{\parallel}=1$ (plus the unconditional decoupled bound $\Delta_L\ge J_{\perp}$ at $J_{\parallel}=0$). All infinite-family, continuous-parameter, even-ring unitary-gauge, octahedral $(1,4,5,3)$ transfer, 768-ray affine filter, downward reflection-positivity ($Z(2kn)\le Z(2n)^k$), and 24-chord PSD 2-site MPS variational steps run inside Lean~4's kernel without an external variational oracle. Finite-size matrix exponentials up to $n=10$ ($\dim=4^{10}=1{,}048{,}576$) are computed externally via 752 exact 128-bit integer Chebyshev runs and independently checked by 60-digit Arb balls ($n=4,5$; 256/256), $n=8$ dense Bloch (40/40), literal-Pauli traces ($n=4,5,6$: 108/108 plus 12/12 odd-$n$ negative controls; $n=9,10$ FP64 Lanczos: 8/8 strictly inside archived boxes), and bit-exact CPU/GPU parity across $n=4\dots 10$ (33/33 files, 132/132 256-bit ints).
 \end{abstract}
 
 \section{Introduction and Main Results}
@@ -67,8 +67,8 @@ Rigorous mathematical gaps for~\eqref{eq:ham-phys} have previously been establis
 \paragraph{Two-layer computer-assisted proof architecture.}
 Direct matrix exponentiation in dimension $4^{10} = 1{,}048{,}576$ inside a proof kernel is computationally infeasible; every large-Hilbert-space spin-chain and ladder purity-bootstrap proof to date~\cite{openai2026haldane,tasaki2026,grover2026,lu2026,richards2026d025} relies on an external finite-size matrix-trace layer. In \id{LadderSpin12}, we enforce a strict, auditable two-layer separation:
 \begin{itemize}[leftmargin=1.4em,itemsep=2pt]
-\item \textbf{Layer~1 (External finite-size thermal trace enclosures, isolated as typed hypotheses).} All 94 positive-coupling finite-size rational trace enclosures ($n \le 10$, four $S^z$-conserving octahedral seams, two inverse temperatures per chord) are encapsulated inside a single typed Lean proposition \id{LadderRayEnclosures}---with \emph{zero custom axioms}. Every positive-coupling box is computed from scratch by exact 128-bit integer Chebyshev engines (416 local CPU runs for Sub-bands A and B1 at USD~0.00; 336 runs on $4\times$~RTX~4090 GPUs for Sub-band B2 in 23.2~min wall time at USD~0.6422 instance cost / USD~0.6963 cumulative task spend) and audited under a four-layer verification scheme with the following per-layer coverage: 60-digit native Arb ball arithmetic (256/256 balls at $n\in\{4,5\}$), dense Bloch diagonalization at $n=8$ (40/40 checks, 65,536 levels), independent literal-Pauli matrix exponentials at $n\in\{4,5,6\}$ (108/108 positive containments plus 12/12 odd-ring untwisted negative-control rejections), and bit-exact CPU-versus-GPU integer parity at $J_{\perp}=1$ (20/20 files, 0~ULP). The two decoupled-limit ($\lambda=0$) anchor tables are proved unconditionally inside Lean~4's kernel via \id{Real.exp\_bound}.
-\item \textbf{Layer~2 (Pure-kernel Lean~4.36.0 proof, zero external variational oracle).} Conditional only on \id{LadderRayEnclosures}, \emph{every} infinite-family, continuous-parameter, algebraic, symmetry, filter, and variational step runs strictly inside Lean~4's kernel (56 files, 23,349 lines, zero \texttt{sorry}, zero \texttt{admit}, zero \texttt{native\_decide}, all 14 audited declarations strictly within \texttt{[propext, Classical.choice, Quot.sound]}, independently rechecked by \texttt{leanchecker --fresh}). In particular, all 24 chord variational energy bounds are discharged internally by pure-kernel positive-semidefinite (PSD) 2-site reflection-positive matrix-product-state (MPS) certificates combined with a new downward reflection-positivity transfer theorem \id{RP\_downward\_var}, eliminating external variational oracles completely.
+\item \textbf{Layer~1 (External finite-size thermal trace enclosures, isolated as typed hypotheses).} All 94 positive-coupling finite-size rational trace enclosures ($n \le 10$, four $S^z$-conserving octahedral seams, two inverse temperatures per chord) are encapsulated inside a single typed Lean proposition \id{LadderRayEnclosures} without custom axioms. Each positive-coupling box is computed by exact 128-bit integer Chebyshev engines (416 CPU runs for Sub-bands~A and~B1; 336 GPU runs for Sub-band~B2) with an explicit fixed-point rounding and Chebyshev truncation error analysis (Section~\ref{sec:error-analysis}) and audited across five independent verification layers: 60-digit native Arb ball arithmetic (256/256 balls at $n\in\{4,5\}$), dense Bloch diagonalization at $n=8$ (40/40 checks, 65,536 levels), independent literal-Pauli matrix exponentials at $n\in\{4,5,6\}$ (108/108 positive containments plus 12/12 odd-ring untwisted negative-control rejections), bit-exact CPU-versus-GPU integer parity spanning every ring size $n=4\dots 10$ (33/33 files, 132/132 exact 256-bit accumulators, 0~ULP: 20/20 at $n\le 8$ plus 13/13 at $n\in\{9,10\}$), and non-rigorous literal-Pauli FP64 sparse Lanczos spot checks at $n=9, 10$ (4/4 runs, 8/8 observables strictly inside the archived $10^{-9}$-grid GPU enclosures). The two decoupled-limit ($\lambda=0$) anchor tables are proved unconditionally inside Lean~4's kernel via \id{Real.exp\_bound}.
+\item \textbf{Layer~2 (Pure-kernel Lean~4.36.0 proof, no external variational oracle).} Conditional solely on \id{LadderRayEnclosures}, \emph{every} infinite-family, continuous-parameter, algebraic, symmetry, filter, and variational step runs inside Lean~4's kernel (56 files, 23,349 lines, free of \texttt{sorry}, \texttt{admit}, and \texttt{native\_decide}; all 14 audited declarations depend only on \texttt{[propext, Classical.choice, Quot.sound]} and are independently rechecked by \texttt{leanchecker {-}{-}fresh}). All 24 chord variational energy bounds are discharged internally by pure-kernel positive-semidefinite (PSD) 2-site reflection-positive matrix-product-state (MPS) certificates combined with a downward reflection-positivity transfer theorem \id{RP\_downward\_var}, avoiding any external variational oracle.
 \end{itemize}
 
 \begin{theorem}[Main Finite-Volume Periodic Spectral Gap Theorems in \id{LadderRayCertificate}]
@@ -209,17 +209,36 @@ Along each chord $[p_0, p_1]$, the shift is chosen affine in $p$: $a(p) = a_0 + 
 Z_n(p(t)) &\;\le\; (1-t)\, Z_n(p_0) + t\, Z_n(p_1), \label{eq:chord-upper} \\
 Z_n(p(t)) &\;\ge\; Z_n(p_{\star}) - b(p(t) - p_{\star})\bigl(W_n(p_{\star}) + a_{1,\mathrm{eff}}\, n\, Z_n(p_{\star})\bigr), \qquad p_{\star} \in \{p_0, p_1\}. \label{eq:chord-lower}
 \end{align}
-Notice that both upper and lower envelopes~\eqref{eq:chord-upper}--\eqref{eq:chord-lower} are \emph{affine in $t$} and free of $\exp$/$\log$. Splitting each chord at midpoint $t=1/2$ into a left half-chord ($t \in [0, 1/2]$, tangent at $p_0$) and right half-chord ($t \in [1/2, 1]$, tangent at $p_1$) produces 48 half-chords. On each half-chord, \id{Ladder\allowbreak Interval\allowbreak Filter.lean} (1,496 lines) evaluates 16 nonnegative polynomial filters $F(x) = x^4 (\sum_i q_i x^i)^2$ of degree $n_{\max} \in \{6, 8, 10\}$ (two signed tails $\pm 1$ for each of the 4 octahedral sectors at $b_1$ and $b_2$; 768 affine filter rays total) purely over $\Q$ via \texttt{decide +kernel}, certifies that the spatial transfer spectrum at $b_1$ and $b_2$ is separated with exact rational ratio $e_{\mathrm{num}} b_1 = e_{\mathrm{den}} b_2$, and runs $r \in \{2, 3, 4\}$ exact rational purity-doubling rounds to reach $L_{\min} = n_0 2^r$ and $b_{\mathrm{fin}} = b_2 2^r$.
+Notice that both upper and lower envelopes~\eqref{eq:chord-upper}--\eqref{eq:chord-lower} are \emph{affine in $t$} and free of $\exp$/$\log$. Splitting each chord at midpoint $t=1/2$ into a left half-chord ($t \in [0, 1/2]$, tangent at $p_0$) and right half-chord ($t \in [1/2, 1]$, tangent at $p_1$) produces 48 half-chords. On each half-chord, \id{Ladder\allowbreak Interval\allowbreak Filter.lean} (1,496 lines) evaluates 16 nonnegative polynomial filters $F(x) = x^4 (\sum_i q_i x^i)^2$ of degree $n_{\max} \in \{6, 8, 10\}$ (two signed tails $\pm 1$ for each of the 4 octahedral sectors at $b_1$ and $b_2$; 768 affine filter rays total) purely over $\Q$ via \texttt{decide +kernel}, certifies that the spatial transfer spectrum at $b_1$ and $b_2$ is separated with exact rational ratio $e_{\mathrm{num}} b_1 = e_{\mathrm{den}} b_2$, and runs $r \in \{2, 3, 4\}$ coupled purity-doubling rounds from seed length $n_0 = k_{\mathrm{mult}} n_{\max}$ ($k_{\mathrm{mult}} \in \{2, 3\}$) to reach $L_{\min} = n_0 2^r$ and $b_{\mathrm{fin}} = b_2 2^r$.
+
+\paragraph{Purity-doubling step and spectral-gap deduction.}
+Writing $Z(n, b) \coloneqq Z_n(J_{\perp}, J_{\parallel}, a, I, b)$ for the untwisted shifted partition function, the spatial and temporal purities on even rings $n \ge 4$ are defined by
+\begin{equation}
+\label{eq:purities}
+S(n, b) \;=\; \frac{Z(2n, b)}{Z(n, b)^2} \in (0, 1],
+\qquad
+T(n, b) \;=\; \frac{Z(n, 2b)}{Z(n, b)^2} \in (0, 1].
+\end{equation}
+Using the capped-mass power-sum bound $\mathrm{cm}(m, h, k) \coloneqq \lfloor m/h \rfloor\, h^k + (m - \lfloor m/h \rfloor\, h)^k$, the degree-$n_{\max}$ octahedral polynomial filters at $b_2$ supply an upper bound $m_{b_2,s}$ on each sector's $n_{\max}$-th moment, rational caps $c_{b_2,s}$ on $|\lambda^{(s)}|^{n_{\max}}$ for $s \in \{1, 2, 3\}$, and a lower bound $\mathrm{lo}_{b_2} \le |\lambda_0|^{n_{\max}}$ on the dominant $A_1$ eigenvalue's $n_{\max}$-th power. Together with the spatial tail $\mathrm{tail}_{b_2, n_0} = (m_{b_2,0} - \mathrm{lo}_{b_2})^{k_{\mathrm{mult}}} + 4\,\mathrm{cm}(m_{b_2,1}, c_{b_2,1}, k_{\mathrm{mult}}) + 5\,\mathrm{cm}(m_{b_2,2}, c_{b_2,2}, k_{\mathrm{mult}}) + 3\,\mathrm{cm}(m_{b_2,3}, c_{b_2,3}, k_{\mathrm{mult}})$, these give the initial spatial defect $p_0 \ge 1 - (1 + \mathrm{tail}_{b_2, n_0}/\mathrm{lo}_{b_2}^{k_{\mathrm{mult}}})^{-2} \ge 1 - S(n_0, b_2)$. For the initial temporal defect, the variational bound guarantees a nonpositive shifted ground energy $\tilde{E}_0 \le 0$ on $2 n_0$ rungs, so the $b_1$ filter ceiling $Z(2 n_0, b_1) \le U_1$ bounds the relative excited-state weight $\sum_{k \neq 0} e^{-b_1(\tilde{E}_k - \tilde{E}_0)} \le U_1 - 1$; by $\ell^1 \to \ell^{b_2/b_1}$ monotonicity ($e_{\mathrm{num}} b_1 = e_{\mathrm{den}} b_2$), the rational check $(U_1 - 1)^{e_{\mathrm{num}}} \le R^{e_{\mathrm{den}}}$ (\id{temp\_transfer\_gen}) yields $\sum_{k \neq 0} e^{-b_2(\tilde{E}_k - \tilde{E}_0)} \le R$ and $q_0 \ge 1 - (1 + R)^{-2} \ge 1 - T(2 n_0, b_2)$.
+
+Whenever $0 \le p, q < 1$, $p_+ < 1$, $1 - S(n, b) \le p$, and $1 - T(2n, b) \le q$, combining $S(n, 2b) = S(n, b)^2 T(2n, b) / T(n, b)^2 \ge (1 - p)^2(1 - q)$ and $T(4n, b) = T(2n, b)^2 S(2n, 2b) / S(2n, b)^2 \ge (1 - q)^2(1 - p_+)$ with the elementary probability-squaring inequality $2\bigl((\sum w_i^2)^2 - \sum w_i^4\bigr) \le \bigl((\sum w_i)^2 - \sum w_i^2\bigr)^2$ in space and time gives the coupled doubling step (\id{rounded\_coupled\_update}):
+\begin{equation}
+\label{eq:doubling-step}
+1 - S(2n, 2b) \;\le\; p_+ \;\ge\; f\bigl(1 - (1 - p)^2(1 - q)\bigr),
+\qquad
+1 - T(4n, 2b) \;\le\; q_+ \;\ge\; f\bigl(1 - (1 - q)^2(1 - p_+)\bigr),
+\end{equation}
+where $f(u) \coloneqq \frac{u^2}{2(1 - u)^2}$ is strictly increasing on $[0, 1)$. Iterating~\eqref{eq:doubling-step} for $r$ rounds produces certified rational bounds $1 - S(L_{\min}, b_{\mathrm{fin}}) \le p_r \le u_0 \coloneqq 1/100$ and $1 - T(2 L_{\min}, b_{\mathrm{fin}}) \le q_r \le u_0$. Using the algebraic identity $f(1 - (1 - u)^3) = G(u)\, u^2$ with $G(u) = \frac{1}{2}\bigl((1-u)^{-1} + (1-u)^{-2} + (1-u)^{-3}\bigr)^2 \le C \coloneqq 5$ on $[0, 1/100]$, dyadic induction yields $1 - S(2^j L_{\min}, 2^j b_{\mathrm{fin}}) \le u_j$ and $1 - T(2^{j+1} L_{\min}, 2^j b_{\mathrm{fin}}) \le u_j$ for all $j \ge 0$, where $u_j = C^{-1}(C u_0)^{2^j} = \frac{1}{5}(1/20)^{2^j}$. For any even $L \ge L_{\min}$, choosing $j \ge 0$ with $n_j \le L < 2 n_j$ ($n_j = 2^j L_{\min}$, $b_j = 2^j b_{\mathrm{fin}}$) and applying $\ell^p$-norm interpolation gives $T(L, b_j) \ge \bigl(T(2 n_j, b_j) S(n_j, b_j)^2\bigr)^{L/(2 n_j)} \ge (1 - u_j)^3 \ge 1 - 3 u_j > 1/2$. This rules out ground-state degeneracy, and for every excited eigenvalue $E_k > E_0$ the Gibbs estimate $e^{-b_j(E_k - E_0)} \le \frac{3 u_j}{1 - 3 u_j} < (1/20)^{2^j}$ (using $3 < 5(1 - 3 u_0)$) yields the strict uniform spectral gap $\Delta_L > \frac{1}{b_{\mathrm{fin}}}\log\bigl(\frac{1}{C u_0}\bigr) = \frac{\log 20}{b_{\mathrm{fin}}}$ (\id{uniform\_gap\_from\_purities} in \id{PurityBootstrap.OneD}).
 
 Finally, exact positive homogeneity $H_L^{\mathrm{RP}}(c J_{\perp}, c J_{\parallel}, g) = c H_L^{\mathrm{RP}}(J_{\perp}, J_{\parallel}, g)$ (\id{H\_RP\_ladder\_smul}) stitches Sub-band~A to Sub-band~B1 seamlessly at the rational join $J_{\perp}/J_{\parallel} = 2 \Leftrightarrow \lambda = 1/2$: on Sub-band~A ($\lambda \in (0, 1/2]$), the certified bound $\Delta_L > (\log 20 / 88) J_{\perp}$ implies $\Delta_L \ge (\log 20 / 88) \cdot 2 J_{\parallel} = (\log 20 / 44) J_{\parallel} > (\log 20 / 336) J_{\parallel}$, unifying all 24 chords into a single continuous ray theorem over all real $J_{\parallel} > 0$ and $J_{\perp} \ge \tfrac{3}{4} J_{\parallel}$.
 
 \subsection{Pure-Kernel PSD 2-Site RP MPS Verifier and Downward RP Transfer}
 
-A major structural advance in \id{LadderSpin12} is eliminating external variational hypotheses across all 24 continuous chords without inflating $L_{\min}$. Two pure-kernel ingredients accomplish this inside \id{LadderPSDMPS.lean} (2,267 lines) and \id{LadderPSDMPSCheck.lean} (3,090 lines):
+To eliminate external variational hypotheses across all 24 continuous chords without inflating $L_{\min}$, \id{LadderPSDMPS.lean} (2,267 lines) and \id{LadderPSDMPSCheck.lean} (3,090 lines) combine two pure-kernel ingredients:
 
 \begin{enumerate}[leftmargin=1.5em,itemsep=3pt]
 \item \textbf{Integer PSD 2-site RP MPS verifier (\id{psd\_mps\_chord\_var}).} For each chord $[p_0, p_1]$, we construct a reflection-symmetric 2-site periodic MPS trial state $|\psi_m\rangle$ on $2m$ rungs with bond dimension $\chi \in \{4, 8, 12, 16\}$ carrying explicit $U(1)\rtimes \Z_2$ ($S^z$ and spin-flip) symmetry blocks (max block dimension $56$). Because the per-rung Hamiltonian $H_L^{\mathrm{RP}}(p) + a(p) L I$ is affine in $p$, certifying $\langle \psi_m | H_{2m}^{\mathrm{RP}}(p) + 2m a(p) | \psi_m \rangle \le 0$ at \emph{both endpoints} $p_0, p_1$ proves the Rayleigh upper bound for all $p \in [p_0, p_1]$ simultaneously. Inside Lean~4's kernel, integer LDL$^T$/Cholesky certificates plus Gershgorin caps prove that the symmetric 2-site transfer matrix $T_{\mathrm{MPS}}$ has positive-semidefinite square and kernel-certified rational contraction cap $q_{\mathrm{cap}} \le 523/1000$ (attained on \id{B2\_1} in \id{MPSCerts/Chord\_16.lean}, where the floating-point diagnostic is $|\lambda_2/\lambda_1| \approx 0.51913$), while exact Davis--Kahan eigenvector perturbation bounds and geometric trace-tail caps certify strictly negative normalized Rayleigh upper bounds (tightest margin $\approx 3.37\times 10^{-6} > 0$ at \id{B2\_1}, Figure~\ref{fig:mps}) for every $m \ge m_0 \in \{12, 16, 24, 30\}$ via \texttt{decide +kernel}.
-\item \textbf{Downward reflection-positivity transfer (\id{RP\_downward\_var}).} Because the MPS trace tail decays geometrically as $|\lambda_2/\lambda_1|^{m-1}$, chords near $J_{\perp}/J_{\parallel} \in [3/4, 1]$ require $m_0 = 30$ (ring length $2m_0 = 60$), whereas the bootstrap seed trial length at the isotropic point (\id{B2\_8}) is only $L_{\mathrm{trial}} = 2 n_0 = 40 < 60$ (and $L_{\mathrm{trial}} = 32 < 48$ on \id{B1\_1}--\id{B1\_3}). Rather than inflating $n_0$ and $L_{\min}$ by $50\%$, we prove that for every $k \ge 1$ and $n \ge 2$, the reflection-positivity subadditivity inequality holds:
+\item \textbf{Downward reflection-positivity transfer (\id{RP\_downward\_var}) and role of $n_0$ vs.\ $m_0$.} Because the certified MPS trace-tail bound decays geometrically as $q_{\mathrm{cap}}^{m_0 - 2}$, our certified cover uses $m_0 = 30$ (MPS length $2 m_0 = 60$) across Sub-band~B2 and $m_0 = 24$ ($2 m_0 = 48$) on chords \id{B1\_1}--\id{B1\_3}. Meanwhile, the bootstrap seed length $n_0$ in Table~\ref{tab:chords} is chosen to close the spatial polynomial filter: the three weakest-rung chords \id{B2\_1}--\id{B2\_3} near $J_{\perp}/J_{\parallel} = 3/4$ use $n_0 = 3 n_{\max} = 30$, whereas \id{B2\_4}--\id{B2\_8} (including the isotropic chord \id{B2\_8}, yielding $L_{\min} = 20 \cdot 2^2 = 80$) close spatially at $n_0 = 20 < m_0 = 30$, and \id{B1\_1}--\id{B1\_3} close at $n_0 = 16 < m_0 = 24$. Rather than inflating $n_0$ from $20 \to 30$ on \id{B2\_4}--\id{B2\_8} or from $16 \to 24$ on \id{B1\_1}--\id{B1\_3} (which would increase $L_{\min}$ by $50\%$), we prove the reflection-positivity subadditivity inequality for every $k \ge 1$ and $n \ge 2$:
 \begin{equation}
 \label{eq:rp-downward}
 Z_{2kn}(J_{\perp}, J_{\parallel}, a, I, b)
@@ -227,7 +246,7 @@ Z_{2kn}(J_{\perp}, J_{\parallel}, a, I, b)
 \;\le\; \Bigl(\Tr\bigl((T_b^2)^n\bigr)\Bigr)^k
 \;=\; \bigl(Z_{2n}(J_{\perp}, J_{\parallel}, a, I, b)\bigr)^k,
 \end{equation}
-using the positive-semidefiniteness of $T_b^2$ (so $\sum_i \mu_i^{kn} \le (\sum_i \mu_i^n)^k$ for $\mu_i \ge 0$). Whenever an MPS trial state certifies a nonpositive shifted eigenvalue at length $2kn \ge 2m_0$, we have $Z_{2kn} \ge e^0 = 1$, and~\eqref{eq:rp-downward} immediately forces $Z_{2n} \ge 1$ for \emph{every} even length $2n \ge 4$. This decouples the MPS convergence length $2m_0$ from the bootstrap seed length $L_{\mathrm{trial}}$, directly unlocking $L_{\min} = 80$ at the isotropic point $J_{\perp}=J_{\parallel}=1$.
+using the positive-semidefiniteness of $T_b^2$ (so $\sum_i \mu_i^{kn} \le (\sum_i \mu_i^n)^k$ for $\mu_i \ge 0$). Whenever an MPS trial state certifies a nonpositive shifted eigenvalue at length $2kn \ge 2m_0$, we have $Z_{2kn}(b) \ge e^0 = 1$ for every $b > 0$, and~\eqref{eq:rp-downward} immediately forces $Z_{2n}(b) \ge 1$ for \emph{every} even length $2n \ge 4$ and all $b > 0$. Letting $b \to \infty$ then recovers a nonpositive shifted ground energy $\tilde{E}_0(2n) \le 0$ (since if every shifted eigenvalue were strictly positive, $Z_{2n}(b) \to 0$ as $b \to \infty$), supplying the exact variational input required by the temporal seed~\id{temp\_transfer\_gen}. This decouples the MPS convergence threshold $m_0$ from the bootstrap seed length $n_0$, preserving $n_0 = 20$ on \id{B2\_4}--\id{B2\_8} (hence $L_{\min} = 80$ at $J_{\perp}=J_{\parallel}=1$) and $n_0 = 16$ on \id{B1\_1}--\id{B1\_3}.
 \end{enumerate}
 
 \begin{figure}[t]
@@ -242,37 +261,37 @@ using the positive-semidefiniteness of $T_b^2$ (so $\sum_i \mu_i^{kn} \le (\sum_
 \caption{Complete 24-chord certified cover of the semi-infinite ray $J_{\perp}/J_{\parallel} \in [3/4, +\infty)$ in \id{LadderSpin12}. On Sub-band~A ($J_{\perp}=1$), the chord parameter is $\lambda = J_{\parallel}/J_{\perp} \in [0, 1/2]$ and gaps are stated in units of $J_{\perp}$; on Sub-bands~B1 and~B2 ($J_{\parallel}=1$), the parameter is $J_{\perp}/J_{\parallel} \in [3/4, 2]$ and gaps are stated in units of $J_{\parallel}$. Every chord satisfies $L_{\min} = n_0 2^r$ and $b_{\mathrm{fin}} = b_2 2^r$, with exact gap bound $\Delta_L > (\log 20 / b_{\mathrm{fin}})\, J_{\mathrm{unit}}$ (printed decimals are strict 5-digit downward truncations).}
 \label{tab:chords}
 \scriptsize
-\setlength{\tabcolsep}{4.2pt}
-\begin{tabular}{@{}llcccccccccc@{}}
+\setlength{\tabcolsep}{3.6pt}
+\begin{tabular}{@{}llccccccccccc@{}}
 \toprule
-Chord & Sub & Interval & $n_{\max}$ & $(b_1, b_2)$ & $\chi$ & $m_0$ & $r$ & $L_{\min}$ & $b_{\mathrm{fin}}$ & Certified $\Delta_L$ \\
+Chord & Sub & Interval & $n_{\max}$ & $(b_1, b_2)$ & $\chi$ & $n_0$ & $m_0$ & $r$ & $L_{\min}$ & $b_{\mathrm{fin}}$ & Certified $\Delta_L$ \\
 \midrule
-\texttt{A1} & A & $[0, 1/16]$ & $6$ & $(7,11)$ & $4$ & $12$ & $2$ & $48$ & $44$ & $> 0.06808\,J_{\perp}$ \\
-\texttt{A2} & A & $[1/16, 1/8]$ & $6$ & $(7,11)$ & $4$ & $12$ & $2$ & $48$ & $44$ & $> 0.06808\,J_{\perp}$ \\
-\texttt{A3} & A & $[1/8, 3/16]$ & $6$ & $(7,11)$ & $4$ & $12$ & $2$ & $48$ & $44$ & $> 0.06808\,J_{\perp}$ \\
-\texttt{A4} & A & $[3/16, 1/4]$ & $6$ & $(7,11)$ & $4$ & $12$ & $2$ & $48$ & $44$ & $> 0.06808\,J_{\perp}$ \\
-\texttt{A5} & A & $[1/4, 5/16]$ & $6$ & $(7,11)$ & $4$ & $12$ & $3$ & $96$ & $88$ & $> 0.03404\,J_{\perp}$ \\
-\texttt{A6} & A & $[5/16, 3/8]$ & $6$ & $(7,11)$ & $4$ & $12$ & $3$ & $96$ & $88$ & $> 0.03404\,J_{\perp}$ \\
-\texttt{A7} & A & $[3/8, 7/16]$ & $6$ & $(7,11)$ & $8$ & $12$ & $3$ & $96$ & $88$ & $> 0.03404\,J_{\perp}$ \\
-\texttt{A8} & A & $[7/16, 1/2]$ & $6$ & $(7,11)$ & $12$ & $12$ & $3$ & $96$ & $88$ & $> 0.03404\,J_{\perp}$ \\
+\texttt{A1} & A & $[0, 1/16]$ & $6$ & $(7,11)$ & $4$ & $12$ & $12$ & $2$ & $48$ & $44$ & $> 0.06808\,J_{\perp}$ \\
+\texttt{A2} & A & $[1/16, 1/8]$ & $6$ & $(7,11)$ & $4$ & $12$ & $12$ & $2$ & $48$ & $44$ & $> 0.06808\,J_{\perp}$ \\
+\texttt{A3} & A & $[1/8, 3/16]$ & $6$ & $(7,11)$ & $4$ & $12$ & $12$ & $2$ & $48$ & $44$ & $> 0.06808\,J_{\perp}$ \\
+\texttt{A4} & A & $[3/16, 1/4]$ & $6$ & $(7,11)$ & $4$ & $12$ & $12$ & $2$ & $48$ & $44$ & $> 0.06808\,J_{\perp}$ \\
+\texttt{A5} & A & $[1/4, 5/16]$ & $6$ & $(7,11)$ & $4$ & $12$ & $12$ & $3$ & $96$ & $88$ & $> 0.03404\,J_{\perp}$ \\
+\texttt{A6} & A & $[5/16, 3/8]$ & $6$ & $(7,11)$ & $4$ & $12$ & $12$ & $3$ & $96$ & $88$ & $> 0.03404\,J_{\perp}$ \\
+\texttt{A7} & A & $[3/8, 7/16]$ & $6$ & $(7,11)$ & $8$ & $12$ & $12$ & $3$ & $96$ & $88$ & $> 0.03404\,J_{\perp}$ \\
+\texttt{A8} & A & $[7/16, 1/2]$ & $6$ & $(7,11)$ & $12$ & $12$ & $12$ & $3$ & $96$ & $88$ & $> 0.03404\,J_{\perp}$ \\
 \midrule
-\texttt{B1\_1} & B1 & $[1, 21/20]$ & $8$ & $(9,15)$ & $16$ & $24$ & $4$ & $256$ & $240$ & $> 0.01248\,J_{\parallel}$ \\
-\texttt{B1\_2} & B1 & $[21/20, 11/10]$ & $8$ & $(8,14)$ & $16$ & $24$ & $3$ & $128$ & $112$ & $> 0.02674\,J_{\parallel}$ \\
-\texttt{B1\_3} & B1 & $[11/10, 6/5]$ & $8$ & $(8,13)$ & $16$ & $24$ & $4$ & $256$ & $208$ & $> 0.01440\,J_{\parallel}$ \\
-\texttt{B1\_4} & B1 & $[6/5, 13/10]$ & $8$ & $(7,12)$ & $16$ & $16$ & $2$ & $64$ & $48$ & $> 0.06241\,J_{\parallel}$ \\
-\texttt{B1\_5} & B1 & $[13/10, 29/20]$ & $8$ & $(7,11)$ & $16$ & $16$ & $4$ & $256$ & $176$ & $> 0.01702\,J_{\parallel}$ \\
-\texttt{B1\_6} & B1 & $[29/20, 8/5]$ & $8$ & $(6,10)$ & $16$ & $16$ & $2$ & $64$ & $40$ & $> 0.07489\,J_{\parallel}$ \\
-\texttt{B1\_7} & B1 & $[8/5, 9/5]$ & $8$ & $(5,9)$ & $16$ & $16$ & $3$ & $128$ & $72$ & $> 0.04160\,J_{\parallel}$ \\
-\texttt{B1\_8} & B1 & $[9/5, 2]$ & $8$ & $(5,8)$ & $16$ & $16$ & $2$ & $64$ & $32$ & $> 0.09361\,J_{\parallel}$ \\
+\texttt{B1\_1} & B1 & $[1, 21/20]$ & $8$ & $(9,15)$ & $16$ & $16$ & $24$ & $4$ & $256$ & $240$ & $> 0.01248\,J_{\parallel}$ \\
+\texttt{B1\_2} & B1 & $[21/20, 11/10]$ & $8$ & $(8,14)$ & $16$ & $16$ & $24$ & $3$ & $128$ & $112$ & $> 0.02674\,J_{\parallel}$ \\
+\texttt{B1\_3} & B1 & $[11/10, 6/5]$ & $8$ & $(8,13)$ & $16$ & $16$ & $24$ & $4$ & $256$ & $208$ & $> 0.01440\,J_{\parallel}$ \\
+\texttt{B1\_4} & B1 & $[6/5, 13/10]$ & $8$ & $(7,12)$ & $16$ & $16$ & $16$ & $2$ & $64$ & $48$ & $> 0.06241\,J_{\parallel}$ \\
+\texttt{B1\_5} & B1 & $[13/10, 29/20]$ & $8$ & $(7,11)$ & $16$ & $16$ & $16$ & $4$ & $256$ & $176$ & $> 0.01702\,J_{\parallel}$ \\
+\texttt{B1\_6} & B1 & $[29/20, 8/5]$ & $8$ & $(6,10)$ & $16$ & $16$ & $16$ & $2$ & $64$ & $40$ & $> 0.07489\,J_{\parallel}$ \\
+\texttt{B1\_7} & B1 & $[8/5, 9/5]$ & $8$ & $(5,9)$ & $16$ & $16$ & $16$ & $3$ & $128$ & $72$ & $> 0.04160\,J_{\parallel}$ \\
+\texttt{B1\_8} & B1 & $[9/5, 2]$ & $8$ & $(5,8)$ & $16$ & $16$ & $16$ & $2$ & $64$ & $32$ & $> 0.09361\,J_{\parallel}$ \\
 \midrule
-\texttt{B2\_1} & B2 & $[3/4, 31/40]$ & $10$ & $(13,21)$ & $16$ & $30$ & $4$ & $480$ & $336$ & $> 0.00891\,J_{\parallel}$ \\
-\texttt{B2\_2} & B2 & $[31/40, 4/5]$ & $10$ & $(12,19)$ & $16$ & $30$ & $3$ & $240$ & $152$ & $> 0.01970\,J_{\parallel}$ \\
-\texttt{B2\_3} & B2 & $[4/5, 33/40]$ & $10$ & $(12,19)$ & $16$ & $30$ & $3$ & $240$ & $152$ & $> 0.01970\,J_{\parallel}$ \\
-\texttt{B2\_4} & B2 & $[33/40, 17/20]$ & $10$ & $(11,18)$ & $16$ & $30$ & $3$ & $160$ & $144$ & $> 0.02080\,J_{\parallel}$ \\
-\texttt{B2\_5} & B2 & $[17/20, 7/8]$ & $10$ & $(11,18)$ & $16$ & $30$ & $3$ & $160$ & $144$ & $> 0.02080\,J_{\parallel}$ \\
-\texttt{B2\_6} & B2 & $[7/8, 9/10]$ & $10$ & $(11,18)$ & $16$ & $30$ & $2$ & $80$ & $72$ & $> 0.04160\,J_{\parallel}$ \\
-\texttt{B2\_7} & B2 & $[9/10, 19/20]$ & $10$ & $(9,15)$ & $16$ & $30$ & $4$ & $320$ & $240$ & $> 0.01248\,J_{\parallel}$ \\
-\texttt{B2\_8} & B2 & $[19/20, 1]$ & $10$ & $(9,15)$ & $16$ & $30$ & $2$ & $80$ & $60$ & $> 0.04992\,J_{\parallel}$ \\
+\texttt{B2\_1} & B2 & $[3/4, 31/40]$ & $10$ & $(13,21)$ & $16$ & $30$ & $30$ & $4$ & $480$ & $336$ & $> 0.00891\,J_{\parallel}$ \\
+\texttt{B2\_2} & B2 & $[31/40, 4/5]$ & $10$ & $(12,19)$ & $16$ & $30$ & $30$ & $3$ & $240$ & $152$ & $> 0.01970\,J_{\parallel}$ \\
+\texttt{B2\_3} & B2 & $[4/5, 33/40]$ & $10$ & $(12,19)$ & $16$ & $30$ & $30$ & $3$ & $240$ & $152$ & $> 0.01970\,J_{\parallel}$ \\
+\texttt{B2\_4} & B2 & $[33/40, 17/20]$ & $10$ & $(11,18)$ & $16$ & $20$ & $30$ & $3$ & $160$ & $144$ & $> 0.02080\,J_{\parallel}$ \\
+\texttt{B2\_5} & B2 & $[17/20, 7/8]$ & $10$ & $(11,18)$ & $16$ & $20$ & $30$ & $3$ & $160$ & $144$ & $> 0.02080\,J_{\parallel}$ \\
+\texttt{B2\_6} & B2 & $[7/8, 9/10]$ & $10$ & $(11,18)$ & $16$ & $20$ & $30$ & $2$ & $80$ & $72$ & $> 0.04160\,J_{\parallel}$ \\
+\texttt{B2\_7} & B2 & $[9/10, 19/20]$ & $10$ & $(9,15)$ & $16$ & $20$ & $30$ & $4$ & $320$ & $240$ & $> 0.01248\,J_{\parallel}$ \\
+\texttt{B2\_8} & B2 & $[19/20, 1]$ & $10$ & $(9,15)$ & $16$ & $20$ & $30$ & $2$ & $80$ & $60$ & $> 0.04992\,J_{\parallel}$ \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -302,54 +321,88 @@ X \;=\; \frac{H_{\mathrm{neg}}}{2 r_{\mathrm{half}}},
 \end{equation}
 the scaled half-temperature propagator is $e^{-\alpha} e^{\alpha X} = e^{-\alpha} \sum_{k=0}^{\infty} c_k(\alpha)\, T_k(X)$ with $\alpha_i = b_i r_{\mathrm{half}} / S_H$ ($i \in \{1, 2\}$), $c_0(\alpha) = I_0(\alpha)$, and $c_k(\alpha) = 2 I_k(\alpha)$ ($k \ge 1$). Both temperatures $(b_1, b_2)$ are accumulated simultaneously in a single Chebyshev recurrence ($K \in [68, 205]$) at fixed-point precision $Q = 2^{88}$ (\texttt{Q\_bits = 88}) over exact algebraic integer rings: $\Z$ for seams $I$ and $R_z(\pi)$, Gaussian integers $\Z[i]$ for $R_z(\pi/2)$, and Eisenstein integers $\Z[\omega]$ ($\omega = e^{2\pi i/3}$, with per-orbit doubled-norm parity verification before halving) for $R_z(2\pi/3)$. On GPU, \id{chebyshev\_\allowbreak ladder\_\allowbreak cuda.cu} enforces both an inductive launch-time 128-bit overflow check and per-thread dynamic overflow guards during the recurrence; on CPU ($n \le 8$), \id{chebyshev\_\allowbreak ladder\_\allowbreak cpu.cpp} evaluates the identical exact recurrence in \texttt{\_\_int128\_t} arithmetic under strict CLI range checks and the same $Q=2^{88}$ bit budget.
 
-Because $V_{\mathrm{trip}}$ is diagonal in the rung basis, the weighted trace $W = Z_{V_{\mathrm{trip}}}$ on Sub-bands~B1 and~B2 is accumulated in exact 256-bit unsigned arithmetic (\texttt{U256}) at \emph{zero extra matrix--vector products} via $\sum \mathrm{mult}\cdot n_{\mathrm{trip}}(\mathrm{rep})\cdot \|y\|^2$. On Sub-band~A ($n \le 6$), the signed leg-Hamiltonian insertion $W = Z_{H_{\mathrm{leg}}}$ is accumulated in exact 256-bit signed arithmetic (\texttt{S256}) on local CPU. Outward-rounded 80-digit Arb Cauchy--Schwarz reconstruction converts the raw 256-bit integers and certified Chebyshev tail bounds into rigorous intervals (maximum pre-quantization Arb radii across all 752 runs: $\mathrm{rad}(Z) \le 2.484\times 10^{-9}$, $\mathrm{rad}(W) \le 2.484\times 10^{-8}$), which are rounded strictly outward onto a $10^{-9}$ rational grid (largest manifest box half-widths: $3.00\times 10^{-9}$ for $Z$ and $2.55\times 10^{-8}$ for $W$, attained at \id{B2\_1}, $n=10, b_2=21$).
+Because $V_{\mathrm{trip}}$ is diagonal in the rung basis, the weighted trace $W = Z_{V_{\mathrm{trip}}}$ on Sub-bands~B1 and~B2 is accumulated in exact 256-bit unsigned arithmetic (\texttt{U256}) with no extra matrix--vector products via $\sum \mathrm{mult}\cdot n_{\mathrm{trip}}(\mathrm{rep})\cdot \|y\|^2$. On Sub-band~A ($n \le 6$), the signed leg-Hamiltonian insertion $W = Z_{H_{\mathrm{leg}}}$ is accumulated in exact 256-bit signed arithmetic (\texttt{S256}) on CPU.
+
+\subsection{Fixed-Point Rounding and Chebyshev Truncation Error Analysis}
+\label{sec:error-analysis}
+
+To ensure that every archived rational box strictly contains the exact matrix exponential $\Tr(e^{-b H_n^{\mathrm{shifted}}})$ and weighted trace $\Tr(W e^{-b H_n^{\mathrm{shifted}}})$, we account explicitly for all four error sources in the 128-bit integer recurrence (replayed by \id{scripts/\allowbreak 22\_\allowbreak verify\_\allowbreak production\_\allowbreak enclosures\_\allowbreak and\_\allowbreak manifest.py}):
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+\item \emph{Exact division and recurrence propagation ($Q = 2^{88}$):} Starting from unit basis vector $v_0 = Q\, e_r$, step $k=1$ computes $v_1 = \lfloor H_{\mathrm{neg}} v_0 / (2 r_{\mathrm{half}}) \rfloor$ via exact flooring division \id{floor\_div} by $2 r_{\mathrm{half}}$, and each order $k = 2, \dots, K$ computes $v_k = \lfloor H_{\mathrm{neg}} v_{k-1} / r_{\mathrm{half}} \rfloor - v_{k-2}$ (representing $2 X v_{k-1} - v_{k-2}$ via exact division by $r_{\mathrm{half}}$). Every coordinate incurs a single-step rounding error of magnitude $< 1/Q$ per algebraic component (bounded in $\ell_2$ by $2\sqrt{d}/Q$ across $\Z$, $\Z[i]$, and $\Z[\omega]$, where $d = 4^n$). Because $\mathrm{spec}(X) \subseteq [-1, 1]$, the exact recurrence error $e_{k} = 2 X e_{k-1} - e_{k-2} + \eta_k$ solves via Chebyshev polynomials of the second kind as $e_k = \sum_{j=1}^{k} U_{k-j}(X)\,\eta_j$; using $\|U_m(X)\|_{\mathrm{op}} \le m + 1$ and $\sum_{k=0}^K e^{-\alpha} c_k(\alpha) \le 1$, cumulative recurrence error on $y \approx e^{-\alpha} e^{\alpha X} e_r$ is bounded by $2 K^2 \sqrt{d} / Q$.
+\item \emph{Bessel-weight quantization and accumulation shifts:} Each scaled coefficient $e^{-\alpha} c_k(\alpha)$ is bracketed in 80-digit Arb arithmetic and the floor of its lower endpoint scaled by $2^{63}$, $c_k^{\mathrm{int}} = \lfloor 2^{63} (e^{-\alpha} c_k(\alpha))_{\mathrm{lo}} \rfloor$, is stored in \texttt{uint64\_t}. Multiplying via \id{mul\_shr63} ($\lfloor c_k^{\mathrm{int}} v_k / 2^{63} \rfloor$) contributes at most $2(K+1)\, 2^{-63}$ from coefficient flooring plus $2(K+1)\sqrt{d}/Q$ from accumulation right-shifts.
+\item \emph{Geometric Bessel truncation tail:} Choosing $K$ so that $r = \alpha/(K+1) < 0.8$ and $2 e^{-\alpha} I_K(\alpha) \le 10^{-22}$, the monotonicity ratio $I_{k+1}(\alpha)/I_k(\alpha) < \alpha/(k+1)$ yields the rigorous outward-rounded Arb tail bound $t_K \coloneqq 2 e^{-\alpha} I_K(\alpha) / (1 - r) \ge \sum_{k > K} 2 e^{-\alpha} I_k(\alpha)$.
+\item \emph{Cauchy--Schwarz squared-norm and weighted-trace radii:} Combining all terms gives the per-column $\ell_2$ defect
+\begin{equation}
+\label{eq:ladder-dcol}
+\delta_{\mathrm{col}}
+\;=\;
+\frac{2 K^2 \sqrt{d}}{Q}
+\;+\;
+\frac{2(K+1)}{2^{63}}
+\;+\;
+\frac{2(K+1)\sqrt{d}}{Q}
+\;+\;
+t_K.
+\end{equation}
+Writing $\widehat{S} = W_{\mathrm{int}}/Q^2 = \sum_r \mathrm{mult}_r \|y_r\|_2^2 / Q^2$ for the unweighted squared-norm accumulator (\texttt{W1} at $b_1$, \texttt{W2} at $b_2$) and $\Delta E = E_{\mathrm{lo}}/S_H - \tfrac{3}{4} J_{\perp}^{\mathrm{eff}} n + n a$ (where $J_{\perp}^{\mathrm{eff}} = 1$ on Sub-band~A and $J_{\perp}^{\mathrm{eff}} = J_{\perp}$ on Sub-bands~B1 and~B2), Cauchy--Schwarz yields outward-rounded 80-digit Arb enclosure radii
+\begin{equation}
+\label{eq:ladder-rad}
+\mathrm{rad}(Z) = e^{-b \Delta E}\bigl(2 \delta_{\mathrm{col}}\sqrt{d\,\widehat{S}} + d\,\delta_{\mathrm{col}}^2\bigr),
+\quad
+\mathrm{rad}(W_{V_{\mathrm{trip}}}) = n\,\mathrm{rad}(Z),
+\quad
+\mathrm{rad}(W_{H_{\mathrm{leg}}}) = \tfrac{3}{2} n\,\mathrm{rad}(Z),
+\end{equation}
+since $0 \preceq V_{\mathrm{trip}} \preceq n I$ and $\|H_{\mathrm{leg}}\|_{\mathrm{op}} \le \tfrac{3}{2} n$ (each bond of $2 H_{\mathrm{leg}}$ has row $\ell_1$-norm $\le 3$). Across all 752 runs, pre-quantization Arb radii stay within $\mathrm{rad}(Z) \le 2.484\times 10^{-9}$ and $\mathrm{rad}(W) \le 2.484\times 10^{-8}$; outward rounding onto a $10^{-9}$ rational grid yields maximum manifest box half-widths of $3.00\times 10^{-9}$ for $Z$ and $2.55\times 10^{-8}$ for $W$ (attained at \id{B2\_1}, $n=10, b_2=21$).
+\end{enumerate}
 
 \begin{figure}[t]
 \centering
 \includegraphics[width=\textwidth]{figures/fig2_enclosures_and_crosschecks.pdf}
-\caption{\textbf{(a)} Maximum outward-quantized $10^{-9}$-grid manifest box radii $\mathrm{rad}(Z)$ and $\mathrm{rad}(W)$ across all 24 chords, compared with the pre-quantization Arb maxima ($\approx 2.48\times 10^{-9}$ and $\approx 2.48\times 10^{-8}$) and the $5.0\times 10^{-10}$ quantization floor. \textbf{(b)} Empirical worst discrepancies across all four independent external cross-check layers: $n=8$ dense Bloch diagonalization (40/40 checks), 60-digit native Arb balls at $n\in\{4,5\}$ (256/256), literal-Pauli matrix exponentials at $n\in\{4,5,6\}$ (108/108 strict containments bounded by the $5.0\times 10^{-10}$ grid half-width) plus 12/12 odd-$n=5$ untwisted negative controls (all separated from the RP box edge by $\ge 6.88\times 10^{-6}$), and 20/20 bit-exact CPU-versus-GPU integer parity at $J_{\perp}=1$.}
+\caption{\textbf{(a)} Maximum outward-quantized $10^{-9}$-grid manifest box radii $\mathrm{rad}(Z)$ and $\mathrm{rad}(W)$ across all 24 chords, compared with the pre-quantization Arb maxima ($\approx 2.48\times 10^{-9}$ and $\approx 2.48\times 10^{-8}$) and the $5.0\times 10^{-10}$ quantization floor. \textbf{(b)} Empirical worst discrepancies across all five external cross-check layers: $n=8$ dense Bloch diagonalization (40/40 checks), 60-digit native Arb balls at $n\in\{4,5\}$ (256/256), literal-Pauli matrix exponentials at $n\in\{4,5,6\}$ (108/108 strict containments bounded by the $5.0\times 10^{-10}$ grid half-width) plus 12/12 odd-$n=5$ untwisted negative controls ($\ge 6.88\times 10^{-6}$ outside the RP box edge), literal-Pauli FP64 sparse Lanczos spot checks at $n\in\{9,10\}$ (8/8 observables strictly inside the archived $10^{-9}$-grid GPU enclosures), and 33/33 bit-exact CPU-versus-GPU integer parity across $n=4\dots 10$ (132/132 256-bit accumulators).}
 \label{fig:enclosures}
 \end{figure}
 
-\subsection{Four-Tier External Cross-Checks Including Literal-Pauli Trace Bridge}
+\subsection{Five-Tier External Cross-Checks Including High-\texorpdfstring{$n$}{n} Parity and Literal-Pauli Bridges}
 
-To guard against both numerical error and any Hamiltonian convention mismatch between Lean's physical Pauli operator~\eqref{eq:ham-phys} and the 128-bit RP trace engines, the 752 production JSON enclosures were audited under a four-layer verification scheme with the following per-layer coverage (Figure~\ref{fig:enclosures}b):
+To guard against both numerical error and any Hamiltonian convention mismatch between Lean's physical Pauli operator~\eqref{eq:ham-phys} and the 128-bit RP trace engines, the 752 production JSON enclosures were audited under a five-layer verification scheme (Figure~\ref{fig:enclosures}b):
 \begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
-\item \textbf{Bit-exact CPU-versus-GPU parity at $J_{\perp}=1$ (20/20 files).} Every $n=4\dots 8$, 4-seam production file at $J_{\perp}=1$ was run independently on local CPU and on $4\times$~RTX~4090 GPUs; all 20 pairs match bit-for-bit across all 256-bit integer outputs (0~ULP difference). On the GPU host, all four individual GPUs additionally passed a 68-check pre-production bit-exact parity gate before Sub-band~B2 started.
+\item \textbf{Bit-exact CPU-versus-GPU parity across $n=4\dots 10$ (33/33 files, 132/132 256-bit integers).} Every $n=4\dots 8$, 4-seam production file at $J_{\perp}=1$ (20/20 files) was run independently on CPU and GPU with 0~ULP difference across all 256-bit integer outputs. Extending directly to the largest production sizes, \id{packaging/\allowbreak verify\_\allowbreak high\_\allowbreak n\_\allowbreak cpu\_\allowbreak gpu\_\allowbreak parity.py} provides both an execution mode (\texttt{{-}{-}run-parity}, which replayed 13 high-$n$ GPU records directly on local CPU in $9{,}800\text{ s}$ and archived the receipt \id{packaging/\allowbreak high\_\allowbreak n\_\allowbreak cpu\_\allowbreak gpu\_\allowbreak parity\_\allowbreak n9\_\allowbreak n10.json}) and a default read-only verification mode (\texttt{{-}{-}check}, which audits the stored receipt against the archived GPU/coefficient SHA-256 digests and exact $10^{-9}$-grid manifest reconstructions without re-executing the CPU jobs). The 13 high-$n$ replays cover all 8/8 $n=9$ seams (\id{rotI}, \id{rotZ}, \id{rotF}, \id{rot6\_2}) at both $J_{\perp}=1$ ($b=(9,15)$) and $J_{\perp}=3/4$ ($b=(13,21)$), all 4/4 $n=10$ seams at the isotropic point $J_{\perp}=1$ ($\dim=1{,}048{,}576$, exercising every real $\Z$, Gaussian $\Z[i]$, and Eisenstein $\Z[\omega]$ CUDA code path), plus $n=10$ \id{rotI} at $J_{\perp}=3/4$; all 13/13 replays (52/52 256-bit accumulators) match the archived GPU outputs bit-for-bit.
 \item \textbf{60-digit native Arb ball arithmetic (256/256 balls, $n\in\{4,5\}$).} Independent dense diagonalization in 60-digit \texttt{python-flint} Arb arithmetic across 128 sampled $(Z, W)$ pairs confirmed strict ball containment for all 256/256 quantities (sampled max radii $4.170\times 10^{-12}$ for $Z$ and $1.668\times 10^{-11}$ for $W$).
 \item \textbf{Dense Bloch diagonalization at $n=8$ (40/40 checks, dim~$65{,}536$).} Independent momentum-resolved dense diagonalization across 40 sampled $n=8$ production anchors matched the archived enclosures with $\max |Z_{\mathrm{diff}}| = 5.480\times 10^{-13}$ and $\max |W_{\mathrm{diff}}| = 1.670\times 10^{-12}$.
-\item \textbf{Independent literal-Pauli trace bridge ($n=4, 5, 6$; 108/108 positive + 12/12 negative controls).} Because the Arb and dense-Bloch checks above construct $H$ in the RP singlet--triplet basis, we wrote a standalone read-only script (\id{packaging/\allowbreak verify\_\allowbreak pauli\_\allowbreak trace\_\allowbreak bridge.py}) that constructs $H_n^{\mathrm{phys}}$ directly from complex Pauli matrices $\mathbf{S} = \boldsymbol{\sigma}/2$ with \emph{zero} reuse of RP-basis helpers and evaluates $\Tr(e^{-b(H + a n I)})$ and $\Tr(W e^{-b(H + a n I)})$ against the archived rational boxes across six representative anchors spanning Sub-bands~A, B1, and~B2 (including $J_{\perp}=3/4$, $J_{\perp}=1$, and the $J_{\perp}/J_{\parallel}=2$ join) at both $(b_1, b_2)$:
+\item \textbf{Independent literal-Pauli trace bridge ($n=4, 5, 6$; 108/108 positive + 12/12 negative controls).} Because the Arb and dense-Bloch checks above construct $H$ in the RP singlet--triplet basis, a standalone read-only script (\id{packaging/\allowbreak verify\_\allowbreak pauli\_\allowbreak trace\_\allowbreak bridge.py}) constructs $H_n^{\mathrm{phys}}$ directly from complex Pauli matrices $\mathbf{S} = \boldsymbol{\sigma}/2$ with no reuse of RP-basis helpers and evaluates $\Tr(e^{-b(H + a n I)})$ and $\Tr(W e^{-b(H + a n I)})$ against the archived rational boxes across six representative anchors spanning Sub-bands~A, B1, and~B2 (including $J_{\perp}=3/4$, $J_{\perp}=1$, and the $J_{\perp}/J_{\parallel}=2$ join) at both $(b_1, b_2)$:
 \begin{itemize}[leftmargin=1.3em,itemsep=1pt]
 \item Even $n=4$ (full dense $256\times 256$ Hermitian diagonalization, all 4 octahedral seams): \textbf{48/48} strictly inside ($\max |Z - Z_{\mathrm{mid}}| = 4.829\times 10^{-10}$, $\max |W - W_{\mathrm{mid}}| = 4.966\times 10^{-10}$).
 \item Odd $n=5$ with M\"obius leg-exchange closing bond (full dense $1024\times 1024$ diagonalization, all 4 seams): \textbf{48/48} strictly inside ($\max |Z - Z_{\mathrm{mid}}| = 4.988\times 10^{-10}$, $\max |W - W_{\mathrm{mid}}| = 4.851\times 10^{-10}$).
 \item Odd $n=5$ \emph{untwisted} periodic Pauli negative control (\id{rotI}): \textbf{12/12} rejected outside the RP box (minimum distance to the rational box edge $\ge 6.88\times 10^{-6}$, exact $\approx 6.885\times 10^{-6}$), directly confirming the odd-ring RP closing-bond twist.
 \item Even $n=6$ untwisted periodic Pauli (\id{rotI}, exact $4096\times 4096$ $S^z_{\mathrm{tot}}$ blocks with verified zero cross-sector couplings): \textbf{12/12} strictly inside ($\max |Z - Z_{\mathrm{mid}}| = 4.583\times 10^{-10}$, $\max |W - W_{\mathrm{mid}}| = 4.591\times 10^{-10}$).
 \end{itemize}
+\item \textbf{Literal-Pauli FP64 sparse Lanczos spot checks at $n=9, 10$ (4/4 runs, 8/8 observables; non-rigorous FP64 cross-check).} Via \texttt{{-}{-}run-lanczos} in \id{packaging/\allowbreak verify\_\allowbreak high\_\allowbreak n\_\allowbreak cpu\_\allowbreak gpu\_\allowbreak parity.py}, an independent sparse Lanczos diagonalizer constructs the literal complex Pauli ladder with no shared C++/CUDA code---at odd $n=9$ ($\dim=262{,}144$, M\"obius closing bond) and even $n=10$ ($\dim=1{,}048{,}576$, untwisted periodic 20-qubit ladder) for both $J_{\perp}=1$ ($b_2=15$) and $J_{\perp}=3/4$ ($b_2=21$)---across spin sectors $|M|\le 2$ (max eigenpair residual $4.73\times 10^{-12}$, last Boltzmann weight ratio $\le 7.92\times 10^{-17}$). All 8/8 partial thermal sums $(Z, W_{V_{\mathrm{trip}}})$ land strictly in the interior of the archived $10^{-9}$-grid GPU enclosures (whose full widths range from $10^{-9}$ up to $4.9\times 10^{-8}$ across these four spot checks; $\max$ relative discrepancies from box midpoints $2.65\times 10^{-10}$ for $Z$ and $6.26\times 10^{-11}$ for $W_{V_{\mathrm{trip}}}$). Because this check uses binary64 arithmetic, we classify it explicitly as an independent diagnostic cross-check rather than a formal containment.
 \end{enumerate}
 
-\section{Compute Budget, End-to-End Provenance, and Prior-Art Comparison}
+\section{Computational Footprint, Verification, and Prior-Art Comparison}
 \label{sec:prior-art}
 
-\subsection{Compute Footprint and Eight-Gate Mechanical Verification}
+\subsection{Computational Footprint and Eight-Gate Mechanical Verification}
 
-Figure~\ref{fig:scaling} summarizes both the empirical scaling of the 752 Chebyshev runs and the 56-file Lean~4.36.0 codebase. Sub-band~A (96 local CPU runs, $n=4\dots 6$, 5.8~s summed compute) and Sub-band~B1 (320 local CPU runs, $n=4\dots 8$, 1,145.3~s summed compute) ran locally at USD~0.00. Sub-band~B2 (336 runs, $n=4\dots 10$, $\dim \le 1{,}048{,}576$, 1,068.0~s summed compute; mean $n=10$ per-seam runtime 14.55~s, faster than mean $n=8$ CPU runtime 17.00~s) completed in 1,392.64~s total wall time on a $4\times$~RTX~4090 cloud instance (USD~0.6422 estimated instance cost; USD~0.0541 prior failed boot; USD~0.6963 cumulative task spend, with instance destruction verified).
+Figure~\ref{fig:scaling} summarizes both the empirical runtime scaling of the 752 Chebyshev evaluations and the 56-file Lean~4.36.0 codebase (hardware provenance and reproduction commands are documented in the companion release guide). Sub-band~A (96 CPU runs, $n=4\dots 6$, 5.8~s summed compute) and Sub-band~B1 (320 CPU runs, $n=4\dots 8$, 1,145.3~s summed compute) executed on CPU, while Sub-band~B2 (336 GPU runs, $n=4\dots 10$, $\dim \le 1{,}048{,}576$, 1,068.0~s summed kernel time; mean $n=10$ per-seam runtime 14.55~s versus mean $n=8$ CPU runtime 17.00~s) executed via the 128-bit CUDA backend.
 
 \begin{figure}[t]
 \centering
 \includegraphics[width=\textwidth]{figures/fig4_scaling_and_compute_budget.pdf}
-\caption{\textbf{(a)} Per-seam Chebyshev runtime (mean and min--max envelope across all 752 production JSON files) versus ring length $n$ and Hilbert-space dimension $4^n$ across local CPU (Sub-bands~A and~B1, USD~0.00) and $4\times$~RTX~4090 GPUs (Sub-band~B2, USD~0.70 cumulative spend). \textbf{(b)} Exact verified Lean~4.36.0 source-line breakdown across all 56 modules of \id{LadderSpin12} (23,349 lines total: 12,557 lines in 8 core modules, 4,536 lines in 24 chord proofs, and 6,256 lines in 24 pure-kernel PSD MPS certificates).}
+\caption{\textbf{(a)} Per-seam Chebyshev runtime (mean and min--max envelope across all 752 production JSON files) versus ring length $n$ and Hilbert-space dimension $4^n$ across CPU (Sub-bands~A and~B1) and GPU (Sub-band~B2). \textbf{(b)} Exact verified Lean~4.36.0 source-line breakdown across all 56 modules of \id{LadderSpin12} (23,349 lines total: 12,557 lines in 8 core modules, 4,536 lines in 24 chord proofs, and 6,256 lines in 24 pure-kernel PSD MPS certificates).}
 \label{fig:scaling}
 \end{figure}
 
-The repository ships a standalone 8-gate read-only verification suite (\id{verify\_all.sh}), verified under an unwritable \texttt{TMPDIR} in 2,279.54~s total:
+The repository ships a standalone 8-gate read-only verification suite (\id{verify\_all.sh}, verified under an unwritable \texttt{TMPDIR}):
 (1)~exact rational replay of all 24 chords (48 half-chords, 768 rays) in pure Python \texttt{fractions.\allowbreak Fraction};
 (2)~provenance audit across all 752 raw JSON SHA-256 hashes, 20/20 bit-exact CPU/GPU parity, 1,920/1,920 raw-to-manifest box reconstructions (plus 2/2 negative $a_0$-tamper rejections), and 96/96 manifest-to-Lean anchor bindings;
 (3)~byte-exact regeneration check of all 51 emitted Lean files;
-(4)~\texttt{lake build --no-build} confirming all 6,962/6,962 targets up-to-date;
+(4)~\texttt{lake build {-}{-}no-build} confirming all targets up-to-date;
 (5)~\id{audit\_\allowbreak axioms.lean} verifying that all 14 exported declarations use only standard Lean axioms (\texttt{propext}, \texttt{Classical.\allowbreak choice}, \texttt{Quot.\allowbreak sound});
 (6)~\id{replay\_\allowbreak root.lean} re-typechecking all five headline theorem signatures verbatim;
-(7)~\texttt{leanchecker --fresh LadderSpin12} exiting~0 in 2,271~s; and
-(8)~source-tree scan confirming zero \texttt{sorry}, \texttt{admit}, \texttt{native\_decide}, or custom \texttt{axiom} declarations across all 56 Lean files.
+(7)~\texttt{leanchecker {-}{-}fresh LadderSpin12} independently rechecking the compiled environment; and
+(8)~source-tree scan confirming the absence of \texttt{sorry}, \texttt{admit}, \texttt{native\_decide}, or custom \texttt{axiom} declarations across all 56 Lean files.
 
 \subsection{Comparison with Prior Rigorous Results}
 
@@ -377,11 +430,11 @@ Richards-Smith~\cite{richards2026d025} & Spin-1 chain near $D/J = 1/4$ & Continu
 
 \section*{Data and Code Availability}
 
-All Lean~4.36.0 proof sources (\id{LadderSpin12}, 56 files), the exact 128-bit C++/CUDA Chebyshev engines, the 752 raw SHA-256-verified production JSON enclosures, the 24-chord manifest and PSD MPS certificates, the literal-Pauli trace bridge verifier (\id{packaging/verify\_pauli\_trace\_bridge.py}), and the standalone 8-gate \id{verify\_all.sh} audit script are archived at \href{https://doi.org/10.5281/zenodo.24784706}{\texttt{10.5281/zenodo.24784706}}.
+All frozen Lean~4.36.0 proof sources (\id{LadderSpin12}, 56 files), the exact 128-bit C++/CUDA Chebyshev engines, the 752 raw SHA-256-verified production JSON enclosures, the 24-chord manifest and PSD MPS certificates, the literal-Pauli trace bridge verifier (\id{packaging/\allowbreak verify\_\allowbreak pauli\_\allowbreak trace\_\allowbreak bridge.py}), the high-$n$ ($n=9, 10$) parity and FP64 Lanczos verifier and receipt (\id{packaging/\allowbreak verify\_\allowbreak high\_\allowbreak n\_\allowbreak cpu\_\allowbreak gpu\_\allowbreak parity.py} and \id{packaging/\allowbreak high\_\allowbreak n\_\allowbreak cpu\_\allowbreak gpu\_\allowbreak parity\_\allowbreak n9\_\allowbreak n10.json}), and the standalone 8-gate \id{verify\_all.sh} audit script are archived under Zenodo DOI~\href{https://doi.org/10.5281/zenodo.24793437}{\texttt{10.5281/zenodo.24793437}}.
 
 \section*{Acknowledgments}
 
-Generative AI tools assisted with developing the Lean formalization, reviewing the implementation, and drafting and revising the manuscript. All mathematical theorems and numerical checks rest strictly on reproducible mechanical verification (\texttt{leanchecker --fresh}, standalone exact-rational replay, 60-digit Arb, dense Bloch, and literal-Pauli matrix checks).
+Generative AI tools assisted with developing the Lean formalization, reviewing the implementation, and drafting and revising the manuscript. All mathematical theorems and numerical checks rest strictly on reproducible mechanical verification (\texttt{leanchecker {-}{-}fresh}, standalone exact-rational replay, 60-digit Arb, dense Bloch, and literal-Pauli matrix checks).
 
 {\small
 \begin{thebibliography}{12}
@@ -422,7 +475,8 @@ Commun.\ Math.\ Phys.\ \textbf{322} (2013), 277--302.
 \bibitem{openai2026haldane}
 OpenAI,
 \emph{The periodic spin-one Haldane gap},
-preprint, September~24, 2026.
+preprint, September~24, 2026,
+\url{https://github.com/openai/math}.
 
 \bibitem{tasaki2026}
 H.~Tasaki,

@@ -1,5 +1,5 @@
 {
-  "abstract_chars": 1787,
+  "abstract_chars": 1827,
   "affiliation": "RS9 Systems (rs9.com.au)",
   "arxiv_archive": "arxiv-submission.tar.gz",
   "arxiv_archive_format": "posix-ustar-deterministic-gzip",
@@ -8,60 +8,60 @@
   "cross_list": [
     "cond-mat.str-el"
   ],
-  "date": "2026-12-03",
-  "doi": "10.5281/zenodo.24784706",
+  "date": "2026-12-04",
+  "doi": "10.5281/zenodo.24793437",
   "files": {
     "README_PUBLIC.md": {
-      "bytes": 4667,
-      "sha256": "ed98b1cdf243beb7fb952218123aef1fb5b1fe2292e998ebfc97b49f317f3c1b"
+      "bytes": 5166,
+      "sha256": "67dc9342a83e6516bb1525f4655f9ff9737f1462d19d8ba157988644a7cd5281"
     },
     "arxiv-submission.tar.gz": {
-      "bytes": 263658,
-      "sha256": "c0affe1fe28147176a3559b00d8ac88305780c74842fbde9b6217da113dcc561"
+      "bytes": 219712,
+      "sha256": "4d322d9333ce55772aabcb7da20d9ff43ca9225a5ae84334166a9ff0b096882d"
     },
     "figures/fig1_ray_gap_and_chords.pdf": {
-      "bytes": 75159,
-      "sha256": "d63ec6204f9b679b0a848cf8ae1551c429c1db6af9e082d918334cc3cd6116a3"
+      "bytes": 64221,
+      "sha256": "1107f3dc7dc774abb5a0ae0a46b79f4503ce656fe476142d4f5b52672661d9e7"
     },
     "figures/fig1_ray_gap_and_chords.png": {
       "bytes": 446996,
       "sha256": "2d6474c6e2a905435a747fa63b9f7af602fcdf569b2a76f3d5e97328f088b8bf"
     },
     "figures/fig2_enclosures_and_crosschecks.pdf": {
-      "bytes": 71604,
-      "sha256": "4079e451e42059e36f3e150caa8c0d6c9d143487f1dac258fd23e82fa4f94f50"
+      "bytes": 58037,
+      "sha256": "473f0605370c7a260f63d5c8ff5a75b7e67736ed52dd4dbda6b754958e8b9bd9"
     },
     "figures/fig2_enclosures_and_crosschecks.png": {
-      "bytes": 354618,
-      "sha256": "45474a46b7ff42cc4427efb11df4b7bcf382c76cc01d0280aa351b254b606f1b"
+      "bytes": 360286,
+      "sha256": "d374465f12e340db50dbf7fd64db90aea6da8ab0d3f763669130ce05dd6fe71e"
     },
     "figures/fig3_mps_downward_rp_and_bonddim.pdf": {
-      "bytes": 66174,
-      "sha256": "49510e2d846b19749d0a56bd017143a7940bdd2fe4be3e10bee98f7a703f47c0"
+      "bytes": 55214,
+      "sha256": "01f7d91a8eebbdab39168aae9253549afdc895bd0c089d7764c5453fe05f2ee2"
     },
     "figures/fig3_mps_downward_rp_and_bonddim.png": {
       "bytes": 429093,
       "sha256": "3999591a6d742f1a510e40c6757d962f32517d992345763887e16bca35126869"
     },
     "figures/fig4_scaling_and_compute_budget.pdf": {
-      "bytes": 63061,
-      "sha256": "a6d87ef5ebf94c5fa663830c215f8a05a933d8c4b0a20fcb898c2338bc0b3612"
+      "bytes": 51279,
+      "sha256": "e6651a28e8f414029701f3b363c08a26b0d3bf03e7d921e2babfe233b98ec438"
     },
     "figures/fig4_scaling_and_compute_budget.png": {
-      "bytes": 417459,
-      "sha256": "646dab04520191cd4158443fcb6b5e1aea76328d557641fed43e4410f7517310"
+      "bytes": 402824,
+      "sha256": "68bb78766c5969086cad19c1f9a7e1a7ac4cddf30ff0e3728a72d53da367309e"
     },
     "manuscript.pdf": {
-      "bytes": 445001,
-      "sha256": "14c89d3a12de138c19a03593427ca7673585dae8cafabd3676e0f8f756eeaf82"
+      "bytes": 417399,
+      "sha256": "9c082480a79c2a9430fb759afcb2a562677ad1970953ac79635a251ee70c91d7"
     },
     "manuscript.tex": {
-      "bytes": 48047,
-      "sha256": "fe6e7b798feae3ae12025cdb000e235390afa84a0747f24f8914168ec4413bc3"
+      "bytes": 59653,
+      "sha256": "9acdbbbd74cf8b1ca56c15e5ce8c63df88b46cbdaa3896116e617e08e624b969"
     }
   },
-  "manuscript_pages": 11,
+  "manuscript_pages": 13,
   "schema": "rs9.ship_manifest.v1",
   "subject": "math-ph",
-  "title": "Lean 4 Certification of Uniform Finite-Volume Spectral Gaps for the Periodic 2-Leg Spin-1/2 Heisenberg Ladder"
+  "title": "Conditional Lean 4 Certification of Uniform Finite-Volume Spectral Gaps for the Periodic 2-Leg Spin-1/2 Heisenberg Ladder"
 }
